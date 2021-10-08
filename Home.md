@@ -5,7 +5,7 @@
 
 # Project 2: Disk Based B+Tree
 
-## Milestone 1 : Analysis of the given b+ tree code
+## Milestone 1: Analysis of the given b+ tree code
 1. Possible call path of the insert/delete operation -> [Analysis of functions](Project2_Milestone1_1)
     * [Insert operation](Project2_Milestone1_1#insert)
     * [Delete operation](Project2_Milestone1_1#delete)
@@ -14,7 +14,7 @@
     * [Merge](Project2_Milestone1_2#Merge)
 3. [Designs or required changes for building on-disk b+ tree](Project2_Milestone1_3)
 
-## Milestone 2 : Implementation on-disk b+ tree & submitting a report(Wiki) including design
+## Milestone 2: Implementation on-disk b+ tree & submitting a report(Wiki) including design
 1. [Implementation on-disk b+ tree](../blob/main/project2)
 2. [On-Disk B+Tree Design](Project2_Milestone2)
 
