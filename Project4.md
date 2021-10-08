@@ -153,7 +153,7 @@ for(i = 0; i < repeat; i++) {
 - buffer_init_db 함수에서 buffer pool(buffer_block의 배열)을 동적할당한 이후, 같은 개수의 hash_bucket 배열을 동적할당하여 hash table을 생성한다.
 - 동일하게 buffer_shutdown_db 함수에서 buffer pool을 free한 이후 hash_table을 free한다. separate chaining으로 추가 할당된 영역은, buffer_shutdown_db 함수 초반에 모든 table을 close할 때, 각 table에 속하는 모든 buffer block을 evict하면서 해제되기 때문에 고려하지 않아도 된다.
 - 현재 구현에서 특정 buffer block을 탐색하기 위해서는 table id와 page number 총 2개가 사용되므로, 이를 1개의 key로 만들기 위해 차세현 학생이 제안한 Cantor pairing function을 사용하였다.
-![Cantor_pairing_function.svg](/uploads/07ebc3ff9f5518193a99bf144e4c1496/Cantor_pairing_function.svg)
+![Cantor_pairing_function.png](https://user-images.githubusercontent.com/68417603/136603676-18caf4da-5f81-4966-ba5c-8f33e4632060.png)
 - 이는 2개의 입력 값에 따라 unique한 1개 값을 구해준다. int형의 table id와, uint64_t형의 page number로 해당 식을 계산하면, 현재 uint64_t형으로 둔 key에서 overflow가 발생하고 중복 key가 생길 수 있다. 그러나 중복된 key가 hash function을 거쳐 hash table의 중복 index에 삽입될 때 separate chaining으로 collision은 해결되며, 중복 index에서의 탐색은 해당 key가 아닌 table id와 page number를 가지고 수행하도록 하였으므로 문제가 되지 않는다.
 - hash function을 따로 함수로 만들지는 않았으며 위의 3개 hash table 관련 함수에서 각각 cantor pairing function으로 구한 key를 hash size로 modular 연산을 하여 hash 값(해당 data가 hash table에 저장될 index)을 구한다.
 - 현재 구현에서는 64bit 컴퓨터에서 1개 buffer block이 4145bytes, 1개 hash_bucket이 28byte의 크기를 가진다. 따라서 n개의 buffer block으로 이루어진 buffer pool이 있을 때 이의 크기는 4145n bytes가 된다.
