@@ -237,5 +237,3 @@ int lock_update(int table_id, int64_t key, char* values, int trx_id);
 - 기존 c style로 작성한 코드들은 c++에서 모두 호환되므로 따로 변경하지 않고, 추가적으로 사용할 부분만 c++에서 지원되는 기능을 사용하도록 했다.
 - 파일들이 변경됨에 따라 makefile도 수정하여 gcc가 아닌 g++로 컴파일하도록 변경하였고, makefile을 전체적으로 단순화하였다.
 - main.cpp(기존 main.c) 파일은 libbpt.a를 만드는 데에 사용되는 필수적인 코드가 아닌, 현재 테스트를 위해 사용하고 있는 코드이므로, project5/src/ directory에서 project5/ directory로 위치를 변경하고 makefile도 그에 맞게 수정하였다.
-
-<br>
